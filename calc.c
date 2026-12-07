@@ -59,5 +59,6 @@ int main(int argc, char **argv)
 
     int result = yyparse();
 
-    printf("\r\033[KHave a nice day!!!\n");
+    if (config_flags & FLAG_INTERACTIVE)
+		printf("Have a nice day!!!\n");
 }
