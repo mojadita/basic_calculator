@@ -1,0 +1,89 @@
+.\" calc.1 -- calc.1 manual page.
+.\"
+.\" Date      : Mon Dec  7 18:13:17 EET 2026
+.\" Author    : Luis Colorado <luiscoloradourcola@gmail.com>
+.\" Copyright : (C) 2026 Luis Colorado.   All rights reserved.
+.\" License   : BSD v3
+.\"
+.\" Redistribution and use in source and binary forms, with or
+.\" without modification, are permitted provided that the following
+.\" conditions are met:
+.\"
+.\" 1. Redistributions of source code must retain the above copyright
+.\"    notice, this list of conditions and the following disclaimer.
+.\" 2. Redistributions in binary form must reproduce the above
+.\"    copyright notice, this list of conditions and the following
+.\"    disclaimer in the documentation and/or other materials
+.\"    provided with the distribution.
+.\" 3. The names of the authors may not be used to endorse or promote
+.\"    products derived from this software without specific prior
+.\"    written permission.
+.\"
+.\" THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS
+.\" IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+.\" LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+.\" FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE
+.\" AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+.\" INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+.\" (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+.\" OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+.\" INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+.\" WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+.\" NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+.\" THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+.\"
+.Dd dec 2026
+.Dt CALC 1
+.Os
+.Sh NAME
+.Nm calc
+.Nd small and simple calculator based on Yacc/Lex.
+.Sh SYNOPSIS
+.Nm calc
+.Op Fl ilp
+.Op Fl P Ar prompt
+.Sh DESCRIPTION
+The
+.Nm
+program is an example of a small calculator written with
+.Xr lex 1
+and
+.Xr yacc 1
+to illustrate how to create a simple parser for mathematical
+expressions without great effort, for beginners in the use of
+.Xr lex 1
+and
+.Xr yacc 1 .
+.Sh OPTIONS
+.Bl -tag
+.It Fl i
+This flags switches the interactive mode on/off based on previous
+value.
+Originally the interactive mode is selected if the standard input
+is a
+.Xr tty(4)
+device.
+The option just controls if a prompt is shown, see the
+.Fl P
+option, below.
+.It Fl l
+This options toggles the lexical analyzer logs.
+In this mode, the lexical analyzer logs each token as it is read
+from the input channel and shows its associated data (token
+number and string value)
+By default this option is deactivated, so you must use this flag
+to activate it.
+.It Fl p
+This option toggles the syntactic analizer parser logs.
+In this mode the parser logs a line showing the rule that is
+being reduced.
+If you show both logs (the parser and the scanner) you will get a
+good image on how the input source is being analysed.
+.It Fl P Ar prompt
+This option allows you to set the prompt used in the input
+channel.
+By default, the prompt is set to the string ``> ''.
+.El
+.Sh AUTHOR
+.An "Luis Colorado
+.Mt luiscoloradourcola@gmail.com

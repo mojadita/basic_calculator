@@ -1,0 +1,9 @@
+.depend
+all
+calc
+calc.1.gz
+*.o
+exprp.c
+exprp.output
+exprp.tab.h
+exprs.c
