@@ -35,42 +35,62 @@
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+#include <ctype.h>
+#include <stdio.h>
+
 #include "exprp.tab.h"
 #include "calc.h"
 
-#define RETURN(_val) do {                          \
-		if (config_flags & FLAG_TRACE_LEXICAL)     \
-			printf("LEX: TOKEN %s(%d): "           \
-					"lexeme = %s\n",               \
-					#_val, (_val),                 \
-					yytext[0] == '\n'              \
-						? "<nl>"                   \
-						: yytext);                 \
-		return _val;                               \
-	} while (0) /* RETURN */
+const char *symbol_char(char *s, char *buffer, size_t buffer_sz);
 
-#define SYMBOL	(yytext[0])
-#define NEWLINE SYMBOL
+#define RETURN(_val) do {                          \
+        if (config_flags & FLAG_TRACE_LEXICAL) {   \
+            char buffer[100];                      \
+            printf("LEX: TOKEN %s(%d): "           \
+                    "lexeme = '%s'\n",             \
+                    #_val, (_val),                 \
+                    symbol_char(yytext,            \
+                        buffer, sizeof buffer));   \
+        }                                          \
+        return _val;                               \
+    } while (0) /* RETURN */
+
+#define SYMBOL  (yytext[0])
 
 %}
 
 %option noyywrap
 
-dec	((([1-9][0-9]*|0)(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?)
+dec ((([1-9][0-9]*|0)(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?)
 
 %%
 
-[\ \t]	;
+[\ \t]  ;
 
 {dec}      {    if (sscanf(yytext, "%lg", &yylval.d) != 1)
-					return ERROR;
-				RETURN(NUMBER);
-		   }
-\n         {    yylval.i = SYMBOL;
-				RETURN(NEWLINE);
-		   }
+                    return ERROR;
+                RETURN(NUMBER);
+           }
+\n         |
 .          {    yylval.i = SYMBOL;
-				RETURN(SYMBOL);
-		   }
+                RETURN(SYMBOL);
+           }
 
 %%
+
+const char *symbol_char(char *s, char *buffer, size_t buffer_sz)
+{
+    char c;
+    char *saved_buffer = buffer;
+    while ((c = *s++) != '\0') {
+        if (iscntrl(c)) {
+            *buffer++ = '^';
+            *buffer++ = c ^ 0x40;
+        } else {
+            *buffer++ = c;
+        }
+    }
+    *buffer = '\0';
+
+    return saved_buffer;
+}

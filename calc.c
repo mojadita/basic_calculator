@@ -45,20 +45,20 @@ int         config_flags;
 
 int main(int argc, char **argv)
 {
-	if (isatty(0))
-		config_flags |= FLAG_INTERACTIVE;
-	int opt;
-	while ((opt = getopt(argc, argv, "ilpP")) != EOF) {
-		switch (opt) {
-		case 'i': config_flags ^= FLAG_INTERACTIVE;   break;
-		case 'l': config_flags ^= FLAG_TRACE_LEXICAL; break;
-		case 'p': config_flags ^= FLAG_TRACE_PARSER;  break;
-		case 'P': prompt        = optarg;             break;
-		}
-	} /* while */
+    if (isatty(0))
+        config_flags |= FLAG_INTERACTIVE;
+    int opt;
+    while ((opt = getopt(argc, argv, "ilpP")) != EOF) {
+        switch (opt) {
+        case 'i': config_flags ^= FLAG_INTERACTIVE;   break;
+        case 'l': config_flags ^= FLAG_TRACE_LEXICAL; break;
+        case 'p': config_flags ^= FLAG_TRACE_PARSER;  break;
+        case 'P': prompt        = optarg;             break;
+        }
+    } /* while */
 
     int result = yyparse();
 
-    if (config_flags & FLAG_INTERACTIVE)
-		printf("Have a nice day!!!\n");
+    if (result == 0 && (config_flags & FLAG_INTERACTIVE) != 0)
+        printf("Have a nice day!!!\n");
 }
