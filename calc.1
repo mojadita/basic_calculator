@@ -37,7 +37,10 @@
 .Os
 .Sh NAME
 .Nm calc
-.Nd small and simple calculator based on Yacc/Lex.
+.Nd small and simple calculator based on
+.Xr lex 1
+/
+.Xr yacc 1 .
 .Sh SYNOPSIS
 .Nm calc
 .Op Fl ilp
@@ -51,9 +54,7 @@ and
 .Xr yacc 1
 to illustrate how to create a simple parser for mathematical
 expressions without great effort, for beginners in the use of
-.Xr lex 1
-and
-.Xr yacc 1 .
+these tools.
 .Sh OPTIONS
 .Bl -tag
 .It Fl i
@@ -82,8 +83,60 @@ good image on how the input source is being analysed.
 .It Fl P Ar prompt
 This option allows you to set the prompt used in the input
 channel.
-By default, the prompt is set to the string ``> ''.
+.\" The following is important to get the desired effect
+.\" (the "> " string must be in bold, but the left quotes
+.\" and the right ones must be in roman normal font)
+By default, the prompt is set to the string ``\c
+.Cm "> \c"
+\&''.
 .El
+.Sh SYNTAX
+Below is the syntax of the implemented grammar in
+Backus-Naur format:
+.Bd -literal
+   <session>    \fB::=\fP <session> <expr> `\en'
+                  \fB|\fP <session> `\en'
+                  \fB|\fP \fB\(*e\fR \fB.\fP
+
+   <expr>       \fB::=\fP <expr> <add_op> <term>
+                  \fB|\fP <add_op_opt> <term> \fB.\fP
+
+   <add_op_opt> \fB::=\fP <add_op>
+                  \fB|\fP \fB\(*e\fR \fB.\fP
+
+   <add_op>     \fB::=\fP `+'
+                  \fB|\fP `-' \fB.\fP
+
+   <term>       \fB::=\fP <term> <mult_op> <fact>
+                  \fB|\fP <fact> \fB.\fP
+
+   <mult_op>    \fB::=\fP `*'
+                  \fB|\fP `/' \fB.\fP
+
+   <fact>       \fB::=\fP NUMBER
+                  \fB|\fP `(' <expr> `)' \fB.\fP
+.Ed
+.Pp
+where
+.Cm \(*e
+indicates the empty string.
+The terms in boldface indicate symbols of the Backus-Naur form.
+Terminals are indicated in quotes (where they stand literally as
+the sequences of characters that represent the terminal symbol.
+By the way, the word
+.I number
+indicates a number literal (this is created by the lexicar scanner
+.Fn yylex
+using a regular expression to indicate the format it has to be)
+The nonterminal symbols are shown in
+.Cm <
+and
+.Cm >
+brackets, to indicate its nature as nonterminal language
+cathegories.  The terminal symbol
+.Cm NUMBER
+not representing a fixed string is represented by the above
+identifier by itself.
 .Sh AUTHOR
 .An "Luis Colorado
 .Mt luiscoloradourcola@gmail.com
