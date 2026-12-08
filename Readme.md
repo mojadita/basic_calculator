@@ -52,15 +52,17 @@ factor: NUMBER
 
 The program accepts several options:
 
+```sh
 calc [ -lpi ] [ -P prompt ]
+```
 
--l This allows you to activate lexical token gathering.  Each time a new token is read,
+`-l` This allows you to activate lexical token gathering.  Each time a new token is read,
    a trace is output to standard output, showing the token and lexeme introduced.
--p This allows you to activate parsing log as rules are reduced.  This allows you to
+`-p` This allows you to activate parsing log as rules are reduced.  This allows you to
    understand how the parsing is done (bottom-up).
--P <prompt>  Allows you to change the default prompt in interactive mode (default is
+`-P` _prompt_  Allows you to change the default prompt in interactive mode (default is
    "> ")
--i interactive mode on/off.  All boolean flags toggle the default value each time the
+`-i` interactive mode on/off.  All boolean flags toggle the default value each time the
    flag is specified in the command line.  By default this flag activates interactive
-   mode if input comes from a tty device (by means of a call to isatty(3) routine)
+   mode if input comes from a tty device (by means of a call to _isatty(3)_ routine)
 
