@@ -1,19 +1,23 @@
->>Hello,
+Hello,
 
-This is a basic (very basic) calculator developed with yacc/lex, to demonstrate how
+This is a basic (very basic) calculator developed with yacc(1)/lex(1), to demonstrate how
 easy is to generate a simple parser for anything you can desire.
 
-This project has been made with BSD yacc and GNU Flex (the tools that are normally
+This project has been made with BSD yacc(1) and GNU Flex(1) (the tools that are normally
 installed in FreeBSD) But it can be adapted to GNU Bison (IMHO both yacc and bison
-have some very similar inplementations, but the set of options are not exactly the
+have some very similar implementations, but the set of options are not exactly the
 same, not sure)  To compile, just execute:
 
 make
 
-after that, you'll get an easy calculator with just the four operators (+, -, * and
+After that, you'll get an easy calculator with just the four operators (+, -, * and
 /)
 
-The grammar for this calculator is very simple to allow you to start using lex/yacc
+If you want to install it (man page included):
+
+sudo make install
+
+The grammar for this calculator is very simple to allow you to start using lex(1)/yacc(1)
 based interpreters.
 
 session: session expr '\n'
