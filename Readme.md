@@ -2,7 +2,7 @@
 
 Hello,
 
-This is a basic (very basic) calculator developed with yacc(1)/lex(1), to demonstrate how
+This is a basic (very basic) calculator developed with _yacc(1)_/_lex(1)_, to demonstrate how
 easy is to generate a simple parser for anything you can desire.  It allows to use simple
 expressions with numbers (sorry, to simplify the syntax, and to add no unnecessary
 complexity to the project, only real numbers are accepted) the four operators `+`, `-`,
@@ -17,7 +17,7 @@ same, not sure)  To compile, just execute:
 make
 ```
 
-After that, you'll get an easy calculator.
+After that, you'll get an easy and simple calculator.
 
 If you consider this program valuable, (but see more projects in my repositories before,
 specially `hoc`) and want to install it (man page included):
@@ -56,13 +56,13 @@ The program accepts several options:
 calc [ -lpi ] [ -P prompt ]
 ```
 
-`-l` This allows you to activate lexical token gathering.  Each time a new token is read,
+* `-l` This allows you to activate lexical token gathering.  Each time a new token is read,
    a trace is output to standard output, showing the token and lexeme introduced.
-`-p` This allows you to activate parsing log as rules are reduced.  This allows you to
+* `-p` This allows you to activate parsing log as rules are reduced.  This allows you to
    understand how the parsing is done (bottom-up).
-`-P` _prompt_  Allows you to change the default prompt in interactive mode (default is
+* `-P` _prompt_  Allows you to change the default prompt in interactive mode (default is
    "> ")
-`-i` interactive mode on/off.  All boolean flags toggle the default value each time the
+* `-i` interactive mode on/off.  All boolean flags toggle the default value each time the
    flag is specified in the command line.  By default this flag activates interactive
-   mode if input comes from a tty device (by means of a call to _isatty(3)_ routine)
+   mode if input comes from a _tty(4)_ device (by means of a call to _isatty(3)_ routine)
 
