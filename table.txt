@@ -28,10 +28,11 @@
   r = reduce     A = accept input               ,-----------------------------expr      \
   s = shift      - = Error                      |    ,------------------------op_add     |
   g = goto                                      |    |    ,-------------------op_add_opt  \  NONTERMINAL
-                                                |    |    |    ,--------------term        /    SYMBOLS
-              TERMINAL SYMBOLS                  |    |    |    |    ,---------op_mul     |
-      ,--NUMBER                          ,-EOF  |    |    |    |    |    ,----fact      /
-    | v  | +  | -  | *  | /  | (  | )  | v   #  v |  v |  v |  v |  v |  v  #
+              TERMINAL SYMBOLS                  |    |    |    ,--------------term        /    SYMBOLS
+                                                |    |    |    |    ,---------op_mul     |
+      ,--NUMBER                      EOF-.      |    |    |    |    |    ,----fact      /
+	  v                                  v      v    v    v    v    v    v
+ St |    | +  | -  | *  | /  | (  | )  |     #    |    |    |    |    |     #
 =============================================#==============================#--------------------------------
   0 | r6 | s1 | s2 | -  | -  | r6 | -  | A   # g3 | g4 | g5 | -  | -  |  -  # $accept : . expr $end  (0)
     |    |    |    |    |    |    |    |     #    |    |    |    |    |     # op_add_opt : .  (6)
